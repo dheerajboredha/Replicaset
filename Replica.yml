@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: my-replica 
+  labels: 
+    app: myapp
+    env: dev
+  namespace: devnamespace
+  annotations: 
+    myecrimage:
+spec:
+  replicas: 4
+  minReadySeconds: 6
+  selector:
+    matchlabels:
+      app: yellowapp-pods
+  template:
+    metadata:
+      name: podlevellabels 
+      labels:
+        app: yellowapp-pods
+    spec:
+      cotainers:
+        - name: yellowimage
+          image: 
+          ports:
+            - name: yelloapp-ports
+              containerPort: 80
+              protocol: TCP
+          startupProbe: 
+            httpget:
+              path: "/dheeraj"
+              port: 80 
+          livenessProbe: 
+            tcpSocket:
+              port: 80
+          readinessProbe:
+            exec:
+              command: 
+                - echo hi good morning
+          resources:
+            requests:
+              cpu: 100M
+              memory: 150Mi
+            limits: 
+              cpu: 200M
+              memory: 250Mi
+
+  
