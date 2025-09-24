@@ -7,12 +7,12 @@ metadata:
     env: dev
   namespace: devnamespace
   annotations: 
-    myecrimage:
+    myecrimage: 
 spec:
   replicas: 4
   minReadySeconds: 6
   selector:
-    matchlabels:
+    matchLabels:
       app: yellowapp-pods
   template:
     metadata:
@@ -20,16 +20,16 @@ spec:
       labels:
         app: yellowapp-pods
     spec:
-      cotainers:
+      containers:
         - name: yellowimage
-          image: 
+          image: dheeraj6281/mytemplate:latest
           ports:
             - name: yelloapp-ports
               containerPort: 80
               protocol: TCP
           startupProbe: 
-            httpget:
-              path: "/dheeraj"
+            httpGet:
+              path: "/"
               port: 80 
           livenessProbe: 
             tcpSocket:
@@ -37,13 +37,14 @@ spec:
           readinessProbe:
             exec:
               command: 
-                - echo hi good morning
+                - "echo"
+                - "hi good morning"
           resources:
             requests:
-              cpu: 100M
+              cpu: 100m
               memory: 150Mi
             limits: 
-              cpu: 200M
+              cpu: 200m
               memory: 250Mi
 
   
